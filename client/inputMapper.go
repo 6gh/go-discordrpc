@@ -28,6 +28,8 @@ type Activity struct {
 	Secrets *Secrets
 	// Clickable buttons that open a URL in the browser
 	Buttons []*Button
+	// Status display type; 0="Listening to Spotify", 1="Listening to Rick Astley", 2="Listening to Never Gonna Give You Up"
+	StatusDisplayType int
 }
 
 // Button holds a label and the corresponding URL that is opened on press
@@ -77,6 +79,7 @@ func mapActivity(activity *Activity) *PayloadActivity {
 			SmallText:  activity.SmallText,
 		},
 		Type: activity.Type,
+		StatusDisplayType: &activity.StatusDisplayType,
 	}
 
 	if activity.Timestamps != nil && activity.Timestamps.Start != nil {

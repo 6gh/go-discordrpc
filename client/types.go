@@ -17,14 +17,15 @@ type Args struct {
 }
 
 type PayloadActivity struct {
-	Type       int                `json:"type,omitempty"`
-	Details    string             `json:"details,omitempty"`
-	State      string             `json:"state,omitempty"`
-	Assets     PayloadAssets      `json:"assets,omitempty"`
-	Party      *PayloadParty      `json:"party,omitempty"`
-	Timestamps *PayloadTimestamps `json:"timestamps,omitempty"`
-	Secrets    *PayloadSecrets    `json:"secrets,omitempty"`
-	Buttons    []*PayloadButton   `json:"buttons,omitempty"`
+	Type       				int                `json:"type,omitempty"`
+	Details    				string             `json:"details,omitempty"`
+	State      				string             `json:"state,omitempty"`
+	Assets     				PayloadAssets      `json:"assets,omitempty"`
+	Party      				*PayloadParty      `json:"party,omitempty"`
+	Timestamps 				*PayloadTimestamps `json:"timestamps,omitempty"`
+	Secrets    				*PayloadSecrets    `json:"secrets,omitempty"`
+	Buttons    				[]*PayloadButton   `json:"buttons,omitempty"`
+	StatusDisplayType *int               `json:"status_display_type,omitempty"`
 }
 
 type PayloadAssets struct {

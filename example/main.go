@@ -29,6 +29,7 @@ func main() {
 		LargeText:  "Large image tooltip",
 		SmallImage: "smallimageid",
 		SmallText:  "Small image tooltip",
+		StatusDisplayType: 0,
 		Party: &client.Party{
 			ID:         "-1",
 			Players:    5,
