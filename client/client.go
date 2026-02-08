@@ -70,8 +70,8 @@ func (c *Client) Logout() error {
 	return nil
 }
 
-// SetActivity updates the Discord Rich Presence activity.
-func (c *Client) SetActivity(activity Activity) error {
+// Internal function to handle both setting and clearing activity by sending the appropriate frame to RPC.
+func (c *Client) updateActivity(activity *Activity) error {
 	if !c.loggedIn {
 		return fmt.Errorf("client is not logged in")
 	}
@@ -81,11 +81,16 @@ func (c *Client) SetActivity(activity Activity) error {
 		return fmt.Errorf("failed to generate nonce: %w", err)
 	}
 
+	var mappedActivity *PayloadActivity
+	if activity != nil {
+		mappedActivity = mapActivity(activity)
+	}
+	
 	payload, err := json.Marshal(Frame{
 		"SET_ACTIVITY",
 		Args{
 			os.Getpid(),
-			mapActivity(&activity),
+			mappedActivity,
 		},
 		nonce,
 	})
@@ -103,6 +108,16 @@ func (c *Client) SetActivity(activity Activity) error {
 	}
 
 	return nil
+}
+
+// SetActivity updates the Discord Rich Presence activity.
+func (c *Client) SetActivity(activity Activity) error {
+	return c.updateActivity(&activity)
+}
+
+// ClearActivity clears the current Discord Rich Presence activity.
+func (c *Client) ClearActivity() error {
+	return c.updateActivity(nil)
 }
 
 // generateNonce creates a unique nonce for Discord RPC requests.
